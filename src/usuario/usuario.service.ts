@@ -3,7 +3,23 @@ import { UsuarioRequestDto } from './dto/usuario_request.dto';
 
 @Injectable()
 export class UsuarioService {
-    private usuarios = [
+
+    constructor(
+        @injectRepository(UsuarioModel)
+        private readonly usuarioRepository: Repository<UsuarioModel>
+
+    ){}
+
+    async todosUsuarios(request: UsuarioRequestDto):Promise<void> {
+        await this.usuarioRepository.novoUsuario(request)
+    }
+    todosUsuarios() {}
+
+    buscarUsuarioPorEmail(email:string) {
+
+    }
+
+    private readonly usuarioRepository()
         {
             nome: "Carlos Oliveira", 
             email: 'coliveira@mail.com', 
