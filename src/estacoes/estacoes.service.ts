@@ -1,8 +1,8 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { EstacaoModel } from './estacao.model';
-import { ILike, Like, Repository } from 'typeorm';
+import { ILike, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { EstacaoRequestDto } from './dto/estacao_request.dto';
+import { EstacoesRequestDto } from './dto/estacoes.request.dto';
 
 @Injectable()
 export class EstacoesService {
@@ -12,7 +12,7 @@ export class EstacoesService {
         private readonly estacaoRepository: Repository<EstacaoModel>
     ){}
 
-    async criarEstacao(request: EstacaoRequestDto):Promise<void> {
+    async criarEstacao(request: EstacoesRequestDto):Promise<void> {
         const estacao = await this.buscarEstacaoPeloNome(request.nome)
         if(estacao) throw new BadRequestException(`Já existe uma estação 
             cadastrada com ${request.nome}`)

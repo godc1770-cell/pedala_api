@@ -1,15 +1,14 @@
-import { IsBoolean , IsNotEmpity, IsNumber , Minlenght,  } from "class-validator"
-
+import { IsBoolean, IsNotEmpty, IsNumber, IsString, MinLength } from 'class-validator';
 
 export class EstacoesRequestDto {
-    @IsNotEmpity()
-    @Minlenght(6)
-    nomeEstacao:string
+    @IsString()
+    @IsNotEmpty()
+    @MinLength(6)
+    nome: string;
 
     @IsNumber()
-    @IsNotEmpity()
-    capacidade: number
+    capacidade: number;
 
-    @isBooleanObject()
-    ativa: boolean
+    @IsBoolean()
+    ativa: boolean;
 }

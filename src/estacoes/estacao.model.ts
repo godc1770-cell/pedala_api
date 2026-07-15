@@ -1,18 +1,19 @@
-import { Column, CreateDateColumn, CreatedateColumn, Entity, EntityMetadata, PrimaryGenereteColumn }  from "typeorm"
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity("estacoes")
-export class EstacoesModel {
-    @PrimaryGerenateColumn('uuid')
-    id:string
-    @Column({name: 'nm_estacao'})
-    nome:string //nome_estacao
+@Entity('estacoes')
+export class EstacaoModel {
+    @PrimaryGeneratedColumn('uuid')
+    id: string;
 
-    @Column()
-    capacidade:number
+    @Column({ name: 'nm_estacao' })
+    nome: string;
 
     @Column()
-    ativa:boolean
+    capacidade: number;
 
-    @CreateDateColumn({name: 'dt_criacao'})
-    datecriacao: Date
+    @Column()
+    ativa: boolean;
+
+    @CreateDateColumn({ name: 'dt_criacao' })
+    dateCriacao: Date;
 }

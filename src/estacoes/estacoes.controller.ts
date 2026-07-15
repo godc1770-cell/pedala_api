@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { EstacoesService } from './estacoes.service';
-import { EstacaoRequestDto } from './dto/estacao_request.dto';
+import { EstacoesRequestDto } from './dto/estacoes.request.dto';
 import { EstacaoModel } from './estacao.model';
 
 @Controller('estacoes')
@@ -12,7 +12,7 @@ export class EstacoesController {
 
 
     @Post() //http://localhost:3000/estacoes
-    async addEstacao(@Body() request: EstacaoRequestDto):Promise<void> {
+    async addEstacao(@Body() request: EstacoesRequestDto):Promise<void> {
         await this.estacaoService.criarEstacao(request)
     }
 

@@ -1,9 +1,9 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typescript-orm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
 
-@Entity("usuarios")
+@Entity('usuarios')
 export class UsuarioModel {
-    @PrimaryGeneratedColumn(uuid)
-    id: number;
+    @PrimaryGeneratedColumn('uuid')
+    id: string;
 
     @Column()
     nome: string;
@@ -17,6 +17,6 @@ export class UsuarioModel {
     @Column()
     telefone: string;
 
-@CreateDateColumn({name: "dt_criacao"})
+    @CreateDateColumn({ name: 'dt_criacao' })
     dataCriacao: Date;
 }

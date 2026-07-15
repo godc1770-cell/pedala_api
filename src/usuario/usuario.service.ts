@@ -1,52 +1,30 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { UsuarioRequestDto } from './dto/usuario_request.dto';
+import { UsuarioModel } from './dto/usuario.model';
 
 @Injectable()
 export class UsuarioService {
-
     constructor(
-        @injectRepository(UsuarioModel)
+        @InjectRepository(UsuarioModel)
         private readonly usuarioRepository: Repository<UsuarioModel>
+    ) {}
 
-    ){}
-
-    async todosUsuarios(request: UsuarioRequestDto):Promise<void> {
-        await this.usuarioRepository.novoUsuario(request)
-    }
-    todosUsuarios() {}
-
-    buscarUsuarioPorEmail(email:string) {
-
+    async todosUsuarios(): Promise<UsuarioModel[]> {
+        return await this.usuarioRepository.find();
     }
 
-    private readonly usuarioRepository()
-        {
-            nome: "Carlos Oliveira", 
-            email: 'coliveira@mail.com', 
-            contato: '+5586999667788'
-        },
-        {
-            nome: "Sara Alves", 
-            email: 'salves@mail.com', 
-            contato: '+5586999669988'
-        },
-    ]
-
-    todosUsuarios() {
-        return this.usuarios
+    async buscarUsuarioPorEmail(email: string): Promise<UsuarioModel> {
+        const usuario = await this.usuarioRepository.findOne({ where: { email } });
+        if (!usuario) throw new NotFoundException('Usuário não encontrado');
+        return usuario;
     }
 
-    buscarUsuarioPorEmail(email:string){
-        const usuario = this.usuarios
-            .find(u => u.email === email)
-        if(!usuario) 
-            throw new NotFoundException("Usuário não encontrado")    
-        return usuario
-    }
-
-    novoUsuario(request: UsuarioRequestDto){
-        const usuario = this.usuarios.find(u => u.email === request.email)
-        if(usuario) throw new BadRequestException("Usuario já cadastrado")
-        this.usuarios.push(request)
+    async novoUsuario(request: UsuarioRequestDto): Promise<UsuarioModel> {
+        const usuarioExistente = await this.usuarioRepository.findOne({ where: { email: request.email } });
+        if (usuarioExistente) throw new BadRequestException('Usuário já cadastrado');
+        const novoUsuario = this.usuarioRepository.create(request);
+        return await this.usuarioRepository.save(novoUsuario);
     }
 }
